@@ -132,9 +132,11 @@ extension SceneDelegate {
     
     func setLoginRoot(){
         let mainStoryBoard = UIStoryboard(name: "Main", bundle: nil)
-        let loginViewController = mainStoryBoard.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
+        let loginViewController = mainStoryBoard.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
         let nav = UINavigationController.init(rootViewController: loginViewController)
         nav.isNavigationBarHidden = true
+        loginViewController.selectStatus = 1
+        loginViewController.restoselctStatus = 0
         UIApplication.shared.windows.first?.rootViewController = nav
     }
 
@@ -157,9 +159,11 @@ extension SceneDelegate {
 
     func LoginRoot(){
         let mainStoryBoard = UIStoryboard(name: "Main", bundle: nil)
-        let redViewController = mainStoryBoard.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
+        let redViewController = mainStoryBoard.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
         let nav = UINavigationController.init(rootViewController: redViewController)
         Store.autoLogin = false
+        redViewController.selectStatus = 1
+        redViewController.restoselctStatus = 0
         nav.isNavigationBarHidden = true
         UIApplication.shared.windows.first?.rootViewController = nav
     }

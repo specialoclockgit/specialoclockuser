@@ -22,9 +22,15 @@ class RestoWalkThroughVC: UIViewController {
         super.viewDidLoad()
         
         if UserDefaults.standard.value(forKey: "AppInstalled") as? Bool == true {
-            let storyb = UIStoryboard(name: "Main", bundle: nil)
-            let vc = storyb.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
-            self.navigationController?.pushViewController(vc, animated: false)
+           // let storyb = UIStoryboard(name: "Main", bundle: nil)
+           // let vc = storyb.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
+           // self.navigationController?.pushViewController(vc, animated: false)
+            
+            let stry = UIStoryboard(name: "Main", bundle: nil)
+             let vc = stry.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
+             vc.selectStatus = 1
+             vc.restoselctStatus = 0
+             self.navigationController?.pushViewController(vc, animated: true)
         }
         
         if #available(iOS 14.0, *) {
@@ -38,11 +44,18 @@ class RestoWalkThroughVC: UIViewController {
     //MARK: - ACTIONS
     @IBAction func btnNext(_ sender: UIButton) {
         if sender.titleLabel?.text == "Next"{
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+           /* let storyboard = UIStoryboard(name: "Main", bundle: nil)
             if let secondViewController = storyboard.instantiateViewController(withIdentifier: "SelectVC") as? SelectVC {
                 UserDefaults.standard.setValue(true, forKey: "AppInstalled")
                 self.navigationController?.pushViewController(secondViewController, animated: true)
-            }
+            }*/
+            
+            let stry = UIStoryboard(name: "Main", bundle: nil)
+             let vc = stry.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
+             vc.selectStatus = 1
+             vc.restoselctStatus = 0
+             self.navigationController?.pushViewController(vc, animated: true)
+            
         }else{
             collectionView.isPagingEnabled = false
             let visibleItems: NSArray = self.collectionView.indexPathsForVisibleItems as NSArray

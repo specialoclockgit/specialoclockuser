@@ -21,9 +21,14 @@ class WalkThroughVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         if UserDefaults.standard.value(forKey: "AppInstalled") as? Bool == true {
-            let storyb = UIStoryboard(name: "Main", bundle: nil)
-            let vc = storyb.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
-            self.navigationController?.pushViewController(vc, animated: false)
+           // let storyb = UIStoryboard(name: "Main", bundle: nil)
+           // let vc = storyb.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
+          //  self.navigationController?.pushViewController(vc, animated: false)
+            let stry = UIStoryboard(name: "Main", bundle: nil)
+             let vc = stry.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
+             vc.selectStatus = 1
+             vc.restoselctStatus = 0
+             self.navigationController?.pushViewController(vc, animated: true)
         }
         
         pgContl.backgroundStyle = .minimal
@@ -36,10 +41,15 @@ class WalkThroughVC: UIViewController {
     @IBAction func btnNext(_ sender: UIButton) {
         
         if sender.titleLabel?.text == "Next"{
-            let vc = self.storyboard?.instantiateViewController(identifier: "SelectVC") as! SelectVC
-            UserDefaults.standard.setValue(true, forKey: "AppInstalled")
-            self.navigationController?.pushViewController(vc, animated: true)
-            
+          //  let vc = self.storyboard?.instantiateViewController(identifier: "SelectVC") as! SelectVC
+          //  UserDefaults.standard.setValue(true, forKey: "AppInstalled")
+         //   self.navigationController?.pushViewController(vc, animated: true)
+            let stry = UIStoryboard(name: "Main", bundle: nil)
+             let vc = stry.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
+             UserDefaults.standard.setValue(true, forKey: "AppInstalled")
+             vc.selectStatus = 1
+             vc.restoselctStatus = 0
+             self.navigationController?.pushViewController(vc, animated: true)
         }else{
             collectionView.isPagingEnabled = false
             
@@ -89,8 +99,13 @@ extension WalkThroughVC : UICollectionViewDelegate, UICollectionViewDataSource, 
         }
     }
     func navigateToNewScreen() {
-        let screen =  storyboard?.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
-        self.navigationController?.pushViewController(screen, animated: true)
+        //let screen =  storyboard?.instantiateViewController(withIdentifier: "SelectVC") as! SelectVC
+        //self.navigationController?.pushViewController(screen, animated: true)
+        let stry = UIStoryboard(name: "Main", bundle: nil)
+         let vc = stry.instantiateViewController(withIdentifier: "LoginVC") as! LoginVC
+         vc.selectStatus = 1
+         vc.restoselctStatus = 0
+         self.navigationController?.pushViewController(vc, animated: true)
     }
     
 }
